@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(45deg,#ff4e8a,#ff99cc);
+  font-family:Arial, Helvetica, sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+.container{
+  z-index:2;
+}
+
+h1{
+  font-size:28px;
+}
+
+#contador{
+  margin-top:15px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+button{
+  padding:10px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s;
+}
+
+#yes{
+  background:white;
+  color:#ff4e8a;
+}
+
+#no{
+  background:#ff1e56;
+  color:white;
+  position:absolute;
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);}
+  100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>❤️ Desde el 06/03/2022 ❤️</h1>
+  <div id="contador"></div>
+  <p>¿Seguimos escribiendo nuestra historia juntos? 💞</p>
+  <button id="yes">Sí 💘</button>
+  <button id="no">No 😜</button>
+</div>
+
+<script>
+// FECHA DE INICIO (AÑO, MES-1, DIA)
+const fechaInicio = new Date(2022, 2, 6);
+
+function actualizarContador(){
+  const ahora = new Date();
+  let diferencia = ahora - fechaInicio;
+
+  let segundos = Math.floor(diferencia / 1000);
+  let minutos = Math.floor(segundos / 60);
+  let horas = Math.floor(minutos / 60);
+  let dias = Math.floor(horas / 24);
+  let años = Math.floor(dias / 365);
+
+  dias = dias % 365;
+  horas = horas % 24;
+  minutos = minutos % 60;
+  segundos = segundos % 60;
+
+  document.getElementById("contador").innerHTML =
+    `${años} años 💖 ${dias} días 💕 ${horas} horas ⏳ ${minutos} min ${segundos} seg`;
+}
+
+setInterval(actualizarContador,1000);
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+  document.body.innerHTML = `
+  <h1 style="color:white;">Siempre tú y yo ❤️</h1>
+  <p style="color:white;">Gracias por estos años maravillosos 💍</p>
+  `;
+});
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration = (Math.random()*3+2)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },5000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
